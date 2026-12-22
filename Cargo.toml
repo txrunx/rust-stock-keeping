@@ -1,0 +1,32 @@
+[package]
+name = "rust-stock-keeping"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Know what you have, where it is and what to order next. One small Rust program with a web dashboard, sign-in, QR labels and alerts."
+
+[dependencies]
+argon2 = "0.6"
+axum = "0.8"
+getrandom = "0.3"
+maud = { version = "0.27", features = ["axum"] }
+qrcodegen = "1.8.0"
+redb = "5"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync", "signal"] }
+toml = "1"
+url = "2.5.9"
+
+# Small build folder: no debug symbols, no incremental cache.
+[profile.dev]
+debug = 0
+incremental = false
+
+# Password hashing is far too slow without optimization.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
